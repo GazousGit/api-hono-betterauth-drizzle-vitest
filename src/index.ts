@@ -1,8 +1,7 @@
 import { serve } from '@hono/node-server'
 import app from './app.js'
+import { env } from './libs/env.js'
 
-const port = 3000
+serve({ fetch: app.fetch, port: env.PORT })
 
-serve({ fetch: app.fetch, port })
-
-console.log(`🚀 Server running at http://localhost:${port}`)
+console.log(`🚀 Server running at http://localhost:${env.PORT}`)
